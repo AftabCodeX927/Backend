@@ -8,10 +8,14 @@ const connection = mysql.createConnection({
     password: 'Aftab_1234'
 });
 
+let q = "SHOW TABLES";
+
 try {
-    connection.query('SHOW TABLES', (err,result) =>{
+    connection.query(q, (err,result) =>{
         if(err) throw err;
         console.log(result);
+        console.log(result.length);
+        console.log(result[0]);
     })
 } catch(err){
     console.log(err);
