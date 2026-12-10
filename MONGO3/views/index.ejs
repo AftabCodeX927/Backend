@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whatsapp chat</title>
+    <link rel="stylesheet" href="/style/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h3>All Chats</h3>
+    <ol>
+        <% for(let chat of chats) { %>
+            <li>
+                <div class="chat">
+                    <p class="sender">From : <span><%= chat.from %></span></p>
+                    <div class="msg">
+                        <p><%= chat.msg %></p>
+                    </div>
+                    <p class="receiver">Received by : <span><%= chat.to %></span></p>
+                </div>
+            </li>
+        <% } %>
+    </ol>
+</body>
+</html>
+
