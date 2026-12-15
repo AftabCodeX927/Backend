@@ -9,6 +9,11 @@
 </head>
 <body>
     <h3>All Chats</h3>
+    <br>
+    <form method="get" action="/chats/new">
+        <button class="btn">New Chat</button>
+    </form>
+    <br>
     <ol>
         <% for(let chat of chats) { %>
             <li>
