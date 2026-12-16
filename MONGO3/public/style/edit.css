@@ -1,0 +1,96 @@
+/* Page centering & dark background */
+body {
+    background-color: #0d1117;
+    color: #e5e7eb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Main Card Container */
+.edit-container {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.edit-container h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+.chat-id {
+    font-size: 0.78rem;
+    color: #8b949e;
+    margin: 0 0 16px 0;
+    font-family: monospace;
+}
+
+.chat-meta {
+    font-size: 0.92rem;
+    color: #c9d1d9;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.chat-meta b {
+    color: #2ea043; /* Sender/Receiver highlight */
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Form Elements */
+.edit {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.edit textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #0d1117;
+    color: #f0f6fc;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit textarea:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.25);
+}
+
+/* Edit Button */
+.edit button {
+    background-color: #005c4b; /* Tumhare message bubble jaisa green */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.edit button:hover {
+    background-color: #00755f;
+}
+
+.edit button:active {
+    transform: scale(0.98);
+}

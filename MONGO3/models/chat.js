@@ -16,7 +16,12 @@ const chatSchema = new mongoose.Schema({
     created_at: {
         type: Date,
         required: true,
+    },
+    updated_at: {
+        type: Date,
+        default: null,
     }
+    
 });
 
 const Chat = mongoose.model("Chat",chatSchema);

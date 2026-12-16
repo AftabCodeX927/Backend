@@ -61,3 +61,61 @@ li {
   background-color: #111;
   color: white;
 }
+
+/* Timestamp container */
+.timestamp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Time styling */
+.timestamp .time {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 2px 8px;
+    border-radius: 12px;
+    color: #d1d5db;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Date styling */
+.timestamp .date {
+    font-style: italic;
+    opacity: 0.85;
+}
+
+/* Form ko right side mein align karne ke liye */
+.edit-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+/* Sleek Edit Button */
+.edit-btn {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #e9edef;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+}
+
+/* Hover & Click Effects */
+.edit-btn:hover {
+    background-color: #161b22;
+    border-color: #58a6ff;
+}
+
+.edit-btn:active {
+    transform: scale(0.95);
+}

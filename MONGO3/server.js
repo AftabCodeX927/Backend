@@ -4,11 +4,13 @@ const port = 8000;
 const path = require("path");
 const mongoose = require("mongoose");
 const Chat = require("./models/chat.js");
+const methodOverride = require("method-override");
 
 app.set("views",path.join(__dirname, "views"));
 app.set("view engine","ejs");
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({extended: true}));
+app.use(methodOverride("_method"));
 
 main().then((res)=>{
     console.log("connecton successful");
@@ -18,6 +20,29 @@ main().then((res)=>{
 async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/whatsapp');  
 }
+
+// create update route
+app.put("/chats/:id", async (req, res)=>{
+    let {id} = req.params;
+    let {msg: newMsg} = req.body;    
+    let updatesChat = await Chat.findByIdAndUpdate(
+        id,
+        {
+            msg: newMsg,
+            updated_at: new Date()
+        },
+        {runValidators: true , new: true},
+    );
+    console.log(updatesChat);
+    res.redirect("/chats");
+});
+
+// create Edit route
+app.get("/chats/:id/edit", async (req,res)=>{
+    let {id} = req.params;
+    let chat = await Chat.findById(id);
+    res.render("edit.ejs",{chat});
+})
 
 // Create post 
 app.post("/chats",(req,res)=>{
@@ -35,6 +60,7 @@ app.post("/chats",(req,res)=>{
     })
     res.redirect("/chats");
 });
+
 
 // New Chat
 app.get("/chats/new",(req,res)=>{

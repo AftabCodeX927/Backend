@@ -21,8 +21,22 @@
                     <p class="sender">From : <span><%= chat.from %></span></p>
                     <div class="msg">
                         <p><%= chat.msg %></p>
+                        <form class="edit-form" method="get" action="/chats/<%= chat._id %>/edit ">
+                            <button class="edit-btn">Edit</button>
+                        </form>
                     </div>
                     <p class="receiver">Received by : <span><%= chat.to %></span></p>
+                    <hr>
+                    <div class="timestamp">
+                        <span class="time"><%= chat.created_at.toString().split(" ")[4] %></span>
+                        <span class="date"><%= chat.created_at.toString().split(" ").slice(0,4).join("-") %></span>
+                    </div>
+                    <% if (chat.updated_at) { %>
+                        <div class="timestamp updated">
+                            <span>Edited at: <%= chat.updated_at.toString().split(" ")[4] %></span>
+                            <span><%= chat.updated_at.toString().split(" ").slice(0,4).join("-") %></span>
+                        </div>
+                    <% } %>
                 </div>
             </li>
         <% } %>
