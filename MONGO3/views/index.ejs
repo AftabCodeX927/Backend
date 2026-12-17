@@ -21,9 +21,14 @@
                     <p class="sender">From : <span><%= chat.from %></span></p>
                     <div class="msg">
                         <p><%= chat.msg %></p>
-                        <form class="edit-form" method="get" action="/chats/<%= chat._id %>/edit ">
-                            <button class="edit-btn">Edit</button>
-                        </form>
+                        <div class="form-container">
+                            <form class="edit-form" method="get" action="/chats/<%= chat._id %>/edit">
+                                <button class="edit-btn">Edit</button>
+                            </form>
+                            <form class="edit-form" method="post" action="/chats/<%= chat._id %>?_method=DELETE">
+                                <button class="edit-btn">delete</button>
+                            </form>
+                        </div>
                     </div>
                     <p class="receiver">Received by : <span><%= chat.to %></span></p>
                     <hr>
@@ -41,6 +46,64 @@
             </li>
         <% } %>
     </ol>
+    <% if (deleted) { %>
+    <style>
+        .delete-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #ffffff;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                bottom: 0px;
+            }
+            to {
+                opacity: 1;
+                bottom: 30px;
+            }
+        }
+
+        .delete-toast.hide {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+
+    <div id="toast" class="delete-toast">
+        <span>🗑️</span>
+        <span>This chat has been deleted!</span>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            const toast = document.getElementById("toast");
+            if (toast) {
+                toast.classList.add("hide");
+                setTimeout(() => toast.remove(), 500);
+            }
+        }, 2500);
+
+        // URL se ?deleted=true hata dega taaki refresh karne par dubara na aaye
+        window.history.replaceState({}, document.title, "/chats");
+    </script>
+<% } %>
 </body>
 </html>
 

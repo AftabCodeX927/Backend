@@ -21,6 +21,14 @@ async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/whatsapp');  
 }
 
+// destroy route 
+app.delete("/chats/:id", async (req,res)=>{
+    let {id} = req.params;
+    let chatDeleted = await Chat.findByIdAndDelete(id);
+    console.log(chatDeleted);
+    res.redirect("/chats?deleted=true");
+});
+
 // create update route
 app.put("/chats/:id", async (req, res)=>{
     let {id} = req.params;
@@ -71,8 +79,8 @@ app.get("/chats/new",(req,res)=>{
 // Index Route 
 app.get("/chats", async (req, res)=>{
     let chats = await Chat.find();
-    // console.log(chats[65]);
-    res.render("index.ejs", {chats});
+    let {deleted} = req.query;
+    res.render("index.ejs", {chats, deleted});
 })
 
 app.get("/",(req,res)=>{

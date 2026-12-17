@@ -119,3 +119,8 @@ li {
 .edit-btn:active {
     transform: scale(0.95);
 }
+
+.form-container {
+  display: flex;
+  gap: 5px;
+}
